@@ -1,0 +1,1 @@
+... All data here can be translated to an exatact RDF triple, as the construction showed: main SQL VIEWs generates  main RDF triples. So, all these triples can be quered with [SPARQL](https://en.wikipedia.org/wiki/SPARQL).
