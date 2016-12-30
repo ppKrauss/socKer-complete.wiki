@@ -1,21 +1,25 @@
 yUML scripts
 
 ## Main
-See https://yuml.me/76e02566
+Store specialized JSON person and organization informations, relating with ContactPoint's.
+ 
+![](https://yuml.me/5308ec31)
+ 
 ```
 [Agent|agId;agType;status]^---isa[Person|vatID;info|person_valid(vatID)]
 [Agent]^---isa[Organization|vatID;info|org_valid(vatID)]
-[Agent]1---*[AgentContact|ismain;isowner]
+[Agent]1---*[AgentContactPoint|ctId;ismain;isowner]
 
-[AgentContact]*----1[ContactPoint|id|ctype]
-[ContactPoint]^---isa[PlacePoint]
-[ContactPoint]^---isa[TelcomPoint]
+[AgentContactPoint]^---isa[PlacePoint]
+[AgentContactPoint]^---isa[TelcomPoint]
 
 [TelcomPoint]*----1[Telcom|ttype;tvalue|valid()]
 [PlacePoint|info]*----1[Place|ptype;info|valid()]
 ```
 
-## Specialized
+## Agent-relationships
+Stores all kind of relations, and offer alternative and/or complementar store for ContantPoint.
+
 ![](https://yuml.me/a6e58cfd)
 
 ```
@@ -42,9 +46,14 @@ See https://yuml.me/76e02566
 
 And 
 
-![](https://yuml.me/95dd7d97)
+![](https://yuml.me/414cd342)
 
 ```
-[AgentRelation]1---*[RelatTelcom]
-[RelatTelcom]*----1[Telcom]
+[AgentRelation]1---*[RelatContactPoint]
+
+[RelatContactPoint]^---isa[RPlacePoint]
+[RelatContactPoint]^---isa[RTelcomPoint]
+
+[RTelcomPoint]*----1[Telcom]
+[RPlacePoint|info]*----1[Place]
 ```
