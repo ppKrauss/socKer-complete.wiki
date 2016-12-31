@@ -29,14 +29,12 @@ Store specialized JSON person and organization informations, relating with Conta
 
 And 
 
-![](https://yuml.me/414cd342)
+![](https://yuml.me/ed5190c1)
 
 ```
-[AgentRelation]1---*[RelatContactPoint]
-
+[AgentRelation|ruletype_accepts()]1---*[RelatContactPoint]
 [RelatContactPoint]^---isa[RPlacePoint]
 [RelatContactPoint]^---isa[RTelcomPoint]
-
 [RTelcomPoint]*----1[Telcom]
 [RPlacePoint|info]*----1[Place]
 ```
