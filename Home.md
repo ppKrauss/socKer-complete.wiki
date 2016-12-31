@@ -17,7 +17,33 @@ Store specialized JSON person and organization informations, relating with Conta
 [PlacePoint|info]*----1[Place|ptype;info|valid()]
 ```
 
-## Agent-relationships
+## Agent-agent relationships
+
+![](https://yuml.me/5656b1e1)
+
+```
+[AgentsRelation|info]*---1[RuleType|id;def_url;valid_pairs;iscommutative;info]
+[Agent]1----*[AgentsRelation]
+[Agent]1----*[AgentsRelation]
+```
+
+And 
+
+![](https://yuml.me/414cd342)
+
+```
+[AgentRelation]1---*[RelatContactPoint]
+
+[RelatContactPoint]^---isa[RPlacePoint]
+[RelatContactPoint]^---isa[RTelcomPoint]
+
+[RTelcomPoint]*----1[Telcom]
+[RPlacePoint|info]*----1[Place]
+```
+
+----
+
+## OLD Agent-relationships
 Stores all kind of relations, and offer alternative and/or complementar store for ContantPoint.
 
 ![](https://yuml.me/a6e58cfd)
@@ -44,16 +70,3 @@ Stores all kind of relations, and offer alternative and/or complementar store fo
 [AgentRelation]^---[OrgOrgRelation]
 ```
 
-And 
-
-![](https://yuml.me/414cd342)
-
-```
-[AgentRelation]1---*[RelatContactPoint]
-
-[RelatContactPoint]^---isa[RPlacePoint]
-[RelatContactPoint]^---isa[RTelcomPoint]
-
-[RTelcomPoint]*----1[Telcom]
-[RPlacePoint|info]*----1[Place]
-```
