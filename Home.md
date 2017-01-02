@@ -8,7 +8,8 @@ Store specialized JSON person and organization informations, relating with Conta
 LEGEND: _isa_ and _ispart_ in the class-inheritances denotes "is a" and "is part of" forms. A digit after it, as "isa2", is a label for group the childs. The indications "dj" and "ov" in a group, as "isa1dj" indicates that childs are disjoint or overlaped sets. Similarly "of" in cardinality is a label for "participation group", and can be "of1", "of2", "of1dj", "of1ov", etc.
 
 ```
-[Agent|agId;agType;legaltype;name;status]^---isa1dj[Person|vatID;info|person_valid(vatID)]
+[Person|vatID;info|person_valid(vatID)]
+[Agent|agId;agType;legaltype;name;status]^---isa1dj[Person]
 [Agent]^---isa1dj[Organization|vatID;info|org_valid(vatID)]
 
 [Agent]1---* of1ov[ContactPoint|ctId;ismain]
@@ -25,55 +26,51 @@ LEGEND: _isa_ and _ispart_ in the class-inheritances denotes "is a" and "is part
 [Agent]^---isa1dj[Robot|urn;info|valid(urn)]
 ```
 
-And can add optionals,
-
-```
-[Agent]^---isa1dj[Group|urn;info]
-[Agent]^---isa1dj[Robot|urn;info]
-```
-
 ## Agent-agent relationships
 
-![](https://yuml.me/5656b1e1)
+![](https://yuml.me/c13464ce)
 
 ```
-[AgentsRelation|info]*---1[RuleType|id;def_url;valid_pairs;iscommutative;info]
+[AgentsRelation|info]*--->1[RuleType|id;def_url;iscommutative;legaltype;valid_pairs;info]
 [Agent]1----*[AgentsRelation]
 [Agent]1----*[AgentsRelation]
 ```
 
 And 
 
-![](https://yuml.me/b48630a2)
+![](https://yuml.me/fa4d1bf8)
 
 ```
-[AgentsRelation|ruletype_accepts()]1---*[AgentContactPoint]
+[AgentsRelation|ruletype_accepts()]1---* of1ov[ContactPoint]
 ```
 
-## Or rewriting for AgentsRelation ##
+## Or rewriting full ##
 
-![](https://yuml.me/220b81bf)
+![](https://yuml.me/52c3d326)
 
 ```
-// primary
-[Agent|agId;agType;legaltype;name;status]^---isa1dj[Person|vatID;info|person_valid(vatID)]
+[Person|vatID;info|person_valid(vatID)]
+[Agent|agId;agType;legaltype;name;status]^---isa1dj[Person]
 [Agent]^---isa1dj[Organization|vatID;info|org_valid(vatID)]
-[Agent]^---isa1dj[Group|urn;info]
-[Agent]^---isa1dj[Robot|urn;info]
 
 [Agent]1---* of1ov[ContactPoint|ctId;ismain]
 
 [ContactPoint]^---isa1dj[PlacePoint]
 [ContactPoint]^---isa1dj[TelcomPoint]
-[ContactPoint]^---isa2[Ownership|info]
 
 [TelcomPoint]*----1[Telcom|ttype;tvalue|valid()]
 [PlacePoint|info]*----1[Place|ptype;info|valid()]
 
-// secondary
-[AgentsRelation|info]*--->1[RuleType|id;def_url;valid_pairs;iscommutative;legaltype;info]
+//
+[AgentsRelation|info]*--->1[RuleType|id;def_url;iscommutative;legaltype;valid_pairs;info]
 [Agent]1----*[AgentsRelation]
 [Agent]1----*[AgentsRelation]
 
+//
 [AgentsRelation|ruletype_accepts()]1---* of1ov[ContactPoint]
+
+// optionals
+[ContactPoint]^---isa2[Ownership|info]
+[Agent]^---isa1dj[Group|urn;info|valid(urn)]
+[Agent]^---isa1dj[Robot|urn;info|valid(urn)]
 ```
