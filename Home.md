@@ -29,42 +29,34 @@ Store specialized JSON person and organization informations, relating with Conta
 
 And 
 
-![](https://yuml.me/ed5190c1)
+![](https://yuml.me/b48630a2)
 
 ```
-[AgentRelation|ruletype_accepts()]1---*[RelatContactPoint]
-[RelatContactPoint]^---isa[RPlacePoint]
-[RelatContactPoint]^---isa[RTelcomPoint]
-[RTelcomPoint]*----1[Telcom]
-[RPlacePoint|info]*----1[Place]
+[AgentsRelation|ruletype_accepts()]1---*[AgentContactPoint]
 ```
 
-----
+## Or rewriting for AgentsRelation ##
 
-## OLD Agent-relationships
-Stores all kind of relations, and offer alternative and/or complementar store for ContantPoint.
-
-![](https://yuml.me/a6e58cfd)
+![](https://yuml.me/07b9ca20)
 
 ```
-[AgentRelation|agAgId;info]*---1[RuleType|agagType;RDF_url;constraints;info]
+[Agent|agId;agType;status]^---isa[Person|vatID;info|person_valid(vatID)]
+[Agent]^---isa[Organization|vatID;info|org_valid(vatID)]
 
-[Person]1----*[OrgPersRelation]
-[Organization]1----*[OrgPersRelation]
+[ContactPoint]^---isa[PlacePoint]
+[ContactPoint]^---isa[TelcomPoint]
 
-[Organization]1----*[OrgOrgRelation]
-[Organization]1----*[OrgOrgRelation]
+[ContactPoint]^---isa[AgentPoint]
+[ContactPoint]^---isa[RelationPoint]
 
-[Agent]1----*[AgAgRelation]
-[Agent]1----*[AgAgRelation]
+[TelcomPoint]*----1[Telcom|ttype;tvalue|valid()]
+[PlacePoint|info]*----1[Place|ptype;info|valid()]
 
-[Person]1----*[PersPersRelation]
-[Person]1----*[PersPersRelation]
+[AgentsRelation|info]*--->1[RuleType|id;def_url;valid_pairs;iscommutative;info]
+[Agent]1----*[AgentsRelation]
+[Agent]1----*[AgentsRelation]
 
-[AgentRelation]^---[AgAgRelation]
 
-[AgentRelation]^---[PersPersRelation]
-[AgentRelation]^---[OrgPersRelation]
-[AgentRelation]^---[OrgOrgRelation]
+[Agent]1---*[AgentPoint|ctId;ismain;isowner]
+[AgentsRelation|ruletype_accepts()]1---*[RelationPoint]
 ```
-
