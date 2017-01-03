@@ -30,15 +30,9 @@ See [build1.sql](src/build1.sql)
 ## Types and variations
 Some examples will be described as illustration. The complete list of definitions are in [this spreadsheet](https://docs.google.com/spreadsheets/d/1A_BcfWxYwn-eDLegI4odx6X1Mo5_XIMZ4OcYn7LDmaw/) and will expessed as EnumItem's.
 
-### Agents
-
-Entity type | Thematic variants | Legal variants
------------ | ----------------- | --------------
-1. undefined or generic agent | - | -
-2. _Organization_ is a [wd:Organization](https://www.wikidata.org/wiki/Q43229)  |  [Airline](https://schema.org/Airline),  [EducationalOrganization](https://schema.org/EducationalOrganization), [MedicalOrganization](https://schema.org/MedicalOrganization),  ... | [ONG](https://schema.org/NGO), [Corporation](https://schema.org/Corporation),  [GovernmentOrganization](https://schema.org/GovernmentOrganization), ...
-3. _Group_ is a [foaf:Group](http://xmlns.com/foaf/spec/#term_Group) | userGroup, [PerformingGroup](https://schema.org/PerformingGroup), ... | ...
-4. _Person_ is a [sc:Person](https://schema.org/Person)  |  [Patient](https://health-lifesci.schema.org/Patient),  ... | ...
-5. _Robot_ is a [wd:SoftwareAgent](https://www.wikidata.org/wiki/Q2297769) | ... | ...
+Agent (agtype)| Agent (legaltype) | ContactThing (ctype)
+------------- | ----------------- | --------------
+1. _Organization_ is a [wd:Organization](https://www.wikidata.org/wiki/Q43229)<br> 2. _Person_ is a [sc:Person](https://schema.org/Person)<br/> 3. _Group_ is a [foaf:Group](http://xmlns.com/foaf/spec/#term_Group)<br/> 4. _Robot_ is a [wd:SoftwareAgent](https://www.wikidata.org/wiki/Q2297769)   |   1. [Corporation](https://schema.org/Corporation),  <br> 2. [GovernmentOrganization](https://schema.org/GovernmentOrganization)<br> 3. [NGO](https://schema.org/NGO) <br> 4. ...     |    xxxxx
 
 Note: the [sc:Organization](https://schema.org/Organization) is equivalent to [wd:SocialGroup](https://www.wikidata.org/wiki/Q874405), not  *wd:Orgaizatin*. So take care wih it and all its chieldren (see thematic variants), that have semantic intersections with Group variants. 
 
