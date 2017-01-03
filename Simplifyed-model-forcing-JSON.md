@@ -1,26 +1,27 @@
 
-[![](https://yuml.me/1573cc41)](https://yuml.me/1573cc41)
+[![](https://yuml.me/381b3cf8)](https://yuml.me/381b3cf8)
 
 LEGEND: _isa_ and _ispart_ in the class-inheritances denotes "is a" and "is part of" forms. A digit after it, as "isa2", is a label for group the childs. The indications "dj" and "ov" in a group, as "isa1dj" indicates that childs are disjoint or overlaped sets. Similarly "of" in cardinality is a label for "participation group", and can be "of1", "of2", "of1dj", "of1ov", etc.
 
 ```
 [Agent|*agId;agType ENUM;legaltype ENUM;isactive;info JSONb;kx_urn text;kx_name text|isValid();isUnique(kx_urn)]
-[ContactThing|*thId;thtype  ENUM;kx_urn text;info JSONb|isValid();isUnique(kx_urn)]
+[ContactThing|*thId;thtype  ENUM;kx_urn text;needComplement;info JSONb|isValid();isUnique(kx_urn)]
 [RuleType|legaltype ENUM;iscommutative;valid_pairs array;info JSONb]
+[ContactPoint|*id;ismain;info JSONb|isValid();validComplement()]
 
-[Agent]1---of1ov *[ContactPoint|*id;ismain;info JSONb|isValid()]
+[Agent]0..1---of1ov *[ContactPoint]
 [ContactPoint]^---isa[Ownership]
-[ContactPoint]1---*[ContactThing]
+[ContactPoint]*--->1[ContactThing]
 
 [ContactThing]^---isa2dj[Place]
 [ContactThing]^---isa2dj[Telecom]
 
-[AgentsRelation|info JSONb]*--->1[RuleType]
+[AgentsRelation|info JSONb|isValid()]*--->1[RuleType]
 [Agent]1----*[AgentsRelation]
 [Agent]1----*[AgentsRelation]
 
-[AgentsRelation|ruletype_accepts()]1---of1ov *[ContactPoint]
-[Place]1---*[ContactPoint]
+[AgentsRelation|ruletype_accepts()]0..1---of1ov *[ContactPoint]
+[Place]0..1---*[ContactPoint]
 
 [Agent]^---isa1dj[Person]
 [Agent]^---isa1dj[Organization]
