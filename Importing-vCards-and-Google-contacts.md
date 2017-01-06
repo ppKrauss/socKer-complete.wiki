@@ -12,3 +12,6 @@ The main references for this  project are
 2. Use the [npmjs.com/vcard-json](https://www.npmjs.com/package/vcard-json) package for convert it in a `file.json` (an array of objects where each object is a vCard in a ps).
 
  
+## Outros recursos de importação
+* ver http://ledeprogram.com/data-tools/
+* ...
