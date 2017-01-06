@@ -14,4 +14,4 @@ The main references for this  project are
  
 ## Outros recursos de importação
 * ver http://ledeprogram.com/data-tools/
-* ...
+* ... usando [Pandas com OpenRefine](http://blogs.worldbank.org/opendata/unpivoting-data-excel-open-refine-and-python)... Lembrando que [OpenRefine não é para limpar ou normalizar](http://alexpetralia.com/posts/2015/12/14/the-problem-with-openrefine-clean-vs-messy-data), é só para reorganizar e dar semântica 
